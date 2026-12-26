@@ -1,5 +1,18 @@
 # Thunderbird for Android
 
+> [!IMPORTANT]
+> **This is defunderbird, an unofficial, modified copy of
+> [Thunderbird for Android](https://github.com/thunderbird/thunderbird-android).**
+> It removes the in-app funding feature: the donation reminder, the "Support" settings entry and Google Play
+> contributions. The changes are in the commits on top of upstream.
+>
+> It is not affiliated with or endorsed by Mozilla or the Thunderbird project. Please report problems here, not
+> upstream. Thunderbird and K-9 Mail are trademarks of the Mozilla Foundation. The download links below are for the
+> official apps, not for this copy.
+>
+> If you enjoy Thunderbird and want to support its developers, you can
+> [donate to Thunderbird](https://www.thunderbird.net/donate/).
+
 <a href="https://play.google.com/store/apps/details?id=net.thunderbird.android&referrer=utm_campaign%3Dandroid_metadata%26utm_medium%3Dweb%26utm_source%3Dgithub.com%26utm_content%3Dbadge" target="_blank"><img src="./docs/assets/get-it-on-play.png" alt="Get it on Google Play" height="28"></a>
 <a href="https://f-droid.org/packages/net.thunderbird.android"><img src="./docs/assets/get-it-on-fdroid.png" alt="Get it on F-Droid" height="28"></a>
 <a href="https://apps.obtainium.imranr.dev/"><img src="./docs/assets/get-it-on-obtainium.png" alt="Get it on Obtainium" height="28"></a>
