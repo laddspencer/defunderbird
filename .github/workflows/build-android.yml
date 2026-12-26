@@ -78,34 +78,6 @@ jobs:
             ~/.gradle/wrapper
           key: ${{ steps.setup-gradle.outputs.cache-primary-key }}
 
-  build-k9:
-    name: Build - K9 application
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - name: Checkout the repo
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-
-      - name: Setup Gradle environment
-        uses: ./.github/actions/setup-gradle
-
-      - name: Build K9 application and check badging
-        run: |
-          ./gradlew :app-k9mail:assemble \
-                    :app-k9mail:checkFossReleaseBadging \
-                    :app-k9mail:checkFullReleaseBadging \
-                    -Pminify=false \
-                    --continue
-
-      - name: Check K9 R8 minification
-        if: ${{ !cancelled() }}
-        run: |
-          ./gradlew :app-k9mail:minifyFossReleaseWithR8 \
-                    :app-k9mail:minifyFullReleaseWithR8 \
-                    --continue
-
   build-thunderbird:
     name: Build - Thunderbird application
     runs-on: ubuntu-latest
