@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="173" x2="0" y2="417"><stop offset="0" stop-color="#FFA3BD"/><stop offset="1" stop-color="#F27598"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M215,395 L210,432 M196,434 L226,434 M285,395 L290,432 M276,434 L306,434" fill="none" stroke="#C2410C" stroke-width="12" stroke-linecap="round"/>
+  <path d="M118,262 L62,222 L74,300 Z" fill="#F27598" stroke="#B83260" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M95,295 A150,122 0 1,0 395,295 A150,122 0 1,0 95,295 Z" fill="url(#body)" stroke="#B83260" stroke-width="8"/>
+  <path d="M255,222 A80,80 0 1,0 415,222 A80,80 0 1,0 255,222 Z" fill="#FFA3BD"/>
+  <path d="M260,180 A80,80 0 1,1 392,290" fill="none" stroke="#B83260" stroke-width="8" stroke-linecap="round"/>
+  <path d="M408,206 L458,228 L408,252 Z" fill="#FF7B00" stroke="#C2410C" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M344,204 A14,14 0 1,0 372,204 A14,14 0 1,0 344,204 Z" fill="#2B1B2E"/>
+  <path d="M358,199 A5,5 0 1,0 368,199 A5,5 0 1,0 358,199 Z" fill="#FFFFFF"/>
+  <path d="M358,240 A14,9 0 1,0 386,240 A14,9 0 1,0 358,240 Z" fill="#FF6F91" opacity="0.7"/>
+  <g transform="rotate(-12 205 182)"><path d="M172.5,175 H237.5 A7.5,7.5 0 0,1 245,182.5 V182.5 A7.5,7.5 0 0,1 237.5,190 H172.5 A7.5,7.5 0 0,1 165,182.5 V182.5 A7.5,7.5 0 0,1 172.5,175 Z" fill="#5A1E33"/></g>
+  <g transform="rotate(14 206 181)"><path d="M155,168 H257 A3,3 0 0,1 260,171 V191 A3,3 0 0,1 257,194 H155 A3,3 0 0,1 152,191 V171 A3,3 0 0,1 155,168 Z" fill="#F7E7C6" stroke="#D9C49A" stroke-width="3"/></g>
+  <g transform="rotate(-34 206 181)"><path d="M155,168 H257 A3,3 0 0,1 260,171 V191 A3,3 0 0,1 257,194 H155 A3,3 0 0,1 152,191 V171 A3,3 0 0,1 155,168 Z" fill="#F7E7C6" stroke="#D9C49A" stroke-width="3"/></g>
+  <g transform="rotate(-10 235 305)"><path d="M178,262 H296 A10,10 0 0,1 306,272 V344 A10,10 0 0,1 296,354 H178 A10,10 0 0,1 168,344 V272 A10,10 0 0,1 178,262 Z" fill="#FFFFFF" stroke="#B83260" stroke-width="7"/></g>
+  <g transform="rotate(-10 235 305)"><path d="M172,268 L237,316 L302,268" fill="none" stroke="#B83260" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -14,13 +14,13 @@ android {
     namespace = "net.thunderbird.android"
 
     defaultConfig {
-        applicationId = "net.thunderbird.android"
-        testApplicationId = "net.thunderbird.android.tests"
+        applicationId = "io.phants.defunderbird"
+        testApplicationId = "io.phants.defunderbird.tests"
 
         versionCode = 4
         versionName = "28.0"
 
-        buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"Thunderbird for Android\"")
+        buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"defunderbird\"")
     }
 
     androidResources {

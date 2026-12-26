@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome app logo for themed launcher icons. Generated from the defunderbird logo design. -->
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="432"
+    android:viewportHeight="432">
+    <group
+        android:translateX="-42.0"
+        android:translateY="-74.0">
+        <path
+            android:pathData="M215,395 L210,432 M196,434 L226,434 M285,395 L290,432 M276,434 L306,434"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="14"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M118,262 L62,222 L74,300 Z M397.59,278.02 A84,84 0 1,0 268.64,170.49 A154,126 0 1,0 397.59,278.02 Z M408,206 L408,252 L458,228 Z M349,196 A11,11 0 1,1 371,196 A11,11 0 1,1 349,196 Z M166.18,277.53 L294.21,254.96 L308.8,337.68 L180.77,360.26 Z"
+            android:fillColor="#FF000000" />
+        <group
+            android:rotation="-10"
+            android:pivotX="235"
+            android:pivotY="305">
+            <path
+                android:pathData="M172,268 L237,316 L302,268"
+                android:strokeColor="#FF000000"
+                android:strokeWidth="12"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </group>
+    </group>
+</vector>
