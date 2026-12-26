@@ -10,6 +10,7 @@ android {
 dependencies {
     api(projects.feature.changelog.api)
     implementation(projects.core.featureflag)
+    implementation(projects.core.ui.navigation)
     implementation(projects.legacy.ui.base)
 
     implementation(projects.feature.onboarding.main)
