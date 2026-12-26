@@ -7,7 +7,9 @@ import net.thunderbird.core.featureflag.model.RemoteCatalogFetchFrequency
 @Serializable
 @ConsistentCopyVisibility
 data class RemoteCatalogConfig internal constructor(
-    val enabled: Boolean = true,
+    // defunderbird: the remote catalog is published by the Thunderbird project, so don't fetch it unless
+    // it is switched on in the debug settings.
+    val enabled: Boolean = false,
     val fetchFrequency: RemoteCatalogFetchFrequency = RemoteCatalogFetchFrequency.Default,
     val lastFetch: LocalDateTime? = null,
     val cacheMetadata: RemoteCatalogCacheMetadata? = null,
