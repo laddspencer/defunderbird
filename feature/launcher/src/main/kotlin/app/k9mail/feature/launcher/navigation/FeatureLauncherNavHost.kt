@@ -20,7 +20,6 @@ import net.thunderbird.feature.account.settings.api.AccountSettingsNavigation
 import net.thunderbird.feature.account.settings.api.AccountSettingsRoute
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsNavigation
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsRoute
-import net.thunderbird.feature.funding.api.FundingNavigation
 import net.thunderbird.feature.navigation.changelog.api.ChangelogNavigation
 import net.thunderbird.feature.thundermail.navigation.ThundermailNavigation
 import net.thunderbird.feature.thundermail.navigation.ThundermailRoute
@@ -39,7 +38,6 @@ fun FeatureLauncherNavHost(
     accountSettingsNavigation: AccountSettingsNavigation = koinInject(),
     accountSetupNavigation: AccountSetupNavigation = koinInject(),
     onboardingNavigation: OnboardingNavigation = koinInject(),
-    fundingNavigation: FundingNavigation = koinInject(),
     secretDebugSettingsNavigation: SecretDebugSettingsNavigation = koinInject(),
     thundermailNavigation: ThundermailNavigation = koinInject(),
     changelogNavigation: ChangelogNavigation = koinInject(),
@@ -128,12 +126,6 @@ fun FeatureLauncherNavHost(
                     else -> onBack()
                 }
             },
-        )
-
-        fundingNavigation.registerRoutes(
-            navGraphBuilder = this,
-            onBack = onBack,
-            onFinish = { onBack() },
         )
 
         secretDebugSettingsNavigation.registerRoutes(

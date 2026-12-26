@@ -1,7 +1,6 @@
 package com.fsck.k9.activity
 
 import android.app.SearchManager
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -12,12 +11,10 @@ import android.view.MenuItem
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.ProgressBar
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.view.ActionMode
-import androidx.core.net.toUri
 import androidx.core.view.isGone
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
@@ -69,8 +66,6 @@ import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.AccountIdFactory
 import net.thunderbird.feature.account.UnifiedAccountId
 import net.thunderbird.feature.account.usecase.GetDefaultAccountId
-import net.thunderbird.feature.funding.api.FundingManager
-import net.thunderbird.feature.funding.api.FundingType
 import net.thunderbird.feature.mail.folder.FolderId
 import net.thunderbird.feature.mail.folder.FolderIdFactory
 import net.thunderbird.feature.mail.folder.FolderRole
@@ -89,7 +84,6 @@ import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.parameter.parametersOf
-import androidx.core.net.toUri
 import net.thunderbird.core.android.common.compat.BundleCompat
 import net.thunderbird.core.android.common.contact.CachingRepository
 import net.thunderbird.core.android.common.contact.ContactRepository
@@ -125,7 +119,6 @@ open class MessageHomeActivity :
     private val messagingController: MessagingController by inject()
     private val contactRepository: ContactRepository by inject()
     private val coreResourceProvider: CoreResourceProvider by inject()
-    private val fundingManager: FundingManager by inject()
     private val logger: Logger by inject()
     private val getDefaultAccountId: GetDefaultAccountId by inject()
     private val databaseUpgradeInterceptor: DatabaseUpgradeInterceptor by inject()
@@ -261,38 +254,6 @@ open class MessageHomeActivity :
     private fun recreateWithSinglePane() {
         // Recreate activity to properly initialize single pane layout
         recreate()
-    }
-
-    private fun initializeFunding() {
-        when (fundingManager.getFundingType()) {
-            FundingType.GOOGLE_PLAY -> {
-                fundingManager.addFundingReminder {
-                    FeatureLauncherActivity.launch(
-                        context = this,
-                        target = FeatureLauncherTarget.Funding,
-                    )
-                }
-            }
-
-            FundingType.LINK -> {
-                fundingManager.addFundingReminder {
-                    try {
-                        val viewIntent =
-                            Intent(Intent.ACTION_VIEW, getFundingUrl(this).toUri())
-                        startActivity(viewIntent)
-                    } catch (e: ActivityNotFoundException) {
-                        Toast.makeText(
-                            this,
-                            "${resources.getString(R.string.error_activity_not_found)}: ${e.message}",
-                            Toast.LENGTH_SHORT,
-                        ).show()
-                    }
-                }
-            }
-
-            else -> { // Noop
-            }
-        }
     }
 
     @Suppress("ReturnCount")
@@ -660,11 +621,6 @@ open class MessageHomeActivity :
         if (displayMode != DisplayMode.MESSAGE_VIEW) {
             onMessageListDisplayed()
         }
-    }
-
-    override fun onPostResume() {
-        super.onPostResume()
-        initializeFunding()
     }
 
     override fun onStart() {
@@ -1536,10 +1492,6 @@ open class MessageHomeActivity :
     )
 
     companion object : KoinComponent {
-        @VisibleForTesting
-        internal fun getFundingUrl(context: Context): String =
-            context.getString(R.string.funding_url, context.packageName)
-
         /**
          * Resolve the non-split display mode.
          *

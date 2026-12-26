@@ -224,13 +224,6 @@ androidComponents {
     }
 }
 
-// Initialize placeholders for the product flavor and build type combinations needed for dependency declarations.
-// They are required to avoid "Unresolved configuration" errors.
-val fullDebugImplementation = configurations.create("fullDebugImplementation")
-val fullDailyImplementation = configurations.create("fullDailyImplementation")
-val fullBetaImplementation = configurations.create("fullBetaImplementation")
-val fullReleaseImplementation = configurations.create("fullReleaseImplementation")
-
 dependencies {
     implementation(projects.appCommon)
     implementation(projects.core.ui.compose.common)
@@ -264,13 +257,6 @@ dependencies {
     "dailyImplementation"(projects.backend.demo)
     debugImplementation(projects.feature.autodiscovery.demo)
     "dailyImplementation"(projects.feature.autodiscovery.demo)
-
-    "fossImplementation"(projects.feature.funding.link)
-
-    fullDebugImplementation(projects.feature.funding.googleplay)
-    fullDailyImplementation(projects.feature.funding.googleplay)
-    fullBetaImplementation(projects.feature.funding.googleplay)
-    fullReleaseImplementation(projects.feature.funding.googleplay)
 
     implementation(projects.feature.onboarding.migration.thunderbird)
     implementation(projects.feature.migration.launcher.thunderbird)

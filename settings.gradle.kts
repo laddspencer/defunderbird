@@ -128,13 +128,6 @@ include(
 )
 
 include(
-    ":feature:funding:api",
-    ":feature:funding:googleplay",
-    ":feature:funding:link",
-    ":feature:funding:noop",
-)
-
-include(
     ":feature:mail:account:api",
     ":feature:mail:account:fake",
     ":feature:mail:folder:api",
@@ -328,4 +321,3 @@ check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
     """.trimIndent()
 }
 include(":feature:changelog:internal")
-include(":feature:funding:common")
