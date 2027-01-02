@@ -1,5 +1,5 @@
 name: Bug report
-description: Let us know about crashes or existing functionality not working like it should
+description: Let us know about crashes or defunderbird not working like it should
 labels: [ "unconfirmed" ]
 type: Bug
 body:
@@ -15,16 +15,6 @@ body:
           required: true
         - label: I will describe the problem with as much detail as possible.
           required: true
-  - type: dropdown
-    id: app
-    attributes:
-      label: App
-      multiple: false
-      options:
-        - Thunderbird for Android
-        - K-9 Mail
-    validations:
-      required: true
   - type: input
     id: version
     attributes:
@@ -41,8 +31,8 @@ body:
       label: Where did you get the app from?
       multiple: false
       options:
-        - Google Play
-        - F-Droid
+        - Built it myself
+        - GitHub release
         - Other
   - type: input
     id: android_version
