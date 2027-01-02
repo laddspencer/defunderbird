@@ -8,7 +8,6 @@ Before you start contributing, please take a moment to familiarize yourself with
 
 - [About Thunderbird for Android](about.md).
 - [Thunderbird Developer Portal](https://developer.thunderbird.net/)
-- [Mozilla Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/)
 - [Matrix (developer chat)](https://matrix.to/#/#tb-mobile-dev:mozilla.org)
 - [Frequently Asked Questions (historical K-9 forum)](https://forum.k9mail.app/c/faq)
 - [Support Forum (historical K-9 forum)](https://forum.k9mail.app/)

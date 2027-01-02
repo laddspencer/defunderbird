@@ -5,7 +5,6 @@
 - Our [Engineering docs](https://github.com/thunderbird/thunderbird-android/tree/main/docs/engineering)
   - Including the [Architecture Decision Records](https://github.com/thunderbird/thunderbird-android/tree/main/docs/engineering/adr)
 - Our [Architecture docs](https://github.com/thunderbird/thunderbird-android/tree/main/docs/architecture)
-- Read [Mozilla’s Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/)
 - Check out our [contribution code quality guides](https://github.com/thunderbird/thunderbird-android/tree/main/docs/contributing), especially our [git commit guide](https://github.com/thunderbird/thunderbird-android/blob/main/docs/contributing/git-commit-guide.md), which can also help you write your pull request title
 
 > [!IMPORTANT]
@@ -51,7 +50,6 @@ Select **one** of the following (mandatory)
 
 ## Contribution Checklist
 
-- [ ] I have read, and I affirm that my contribution adheres to [Mozilla’s Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/)
 - [ ] This contribution is in Kotlin where possible
 - [ ] This contribution does not use merge commits
 - [ ] This contribution adheres to the existing codestyle (run `gradlew spotlessCheck` to check and `gradlew spotlessApply` to format your source code; will be checked by CI).

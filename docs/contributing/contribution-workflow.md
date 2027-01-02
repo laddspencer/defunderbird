@@ -282,7 +282,6 @@ Select **one** of the following (mandatory)
 
 ## Contribution Checklist
 
-- [x] I have read, and I affirm that my contribution adheres to [Mozilla’s Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/)
 - [x] This contribution is in Kotlin where possible
 - [x] This contribution does not use merge commits
 - [x] This contribution adheres to the existing codestyle (run `gradlew spotlessCheck` to check and `gradlew spotlessApply` to format your source code; will be checked by CI).
@@ -414,7 +413,6 @@ If continuous integration checks fail:
 ## 🙏 Contribution Etiquette
 
 - Be respectful and professional in all interactions.
-- Follow the [Mozilla Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/)
 - Be patient with the review process.
 - Help review other contributors' pull requests.
 - Ask questions if you're unsure about something.
