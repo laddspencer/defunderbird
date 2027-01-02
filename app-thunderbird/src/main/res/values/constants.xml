@@ -4,4 +4,8 @@
     <string name="app_webpage_url" translatable="false">https://github.com/laddspencer/defunderbird</string>
     <string name="app_authors_url" translatable="false">https://github.com/laddspencer/defunderbird/graphs/contributors</string>
     <string name="app_source_url" translatable="false">https://github.com/laddspencer/defunderbird</string>
+    <!-- Support questions go to this repository, not Mozilla's support forum. -->
+    <string name="user_forum_url" translatable="false">https://github.com/laddspencer/defunderbird/issues</string>
+    <!-- Sent in the User-Agent header of outgoing mail. -->
+    <string name="message_header_mua" translatable="false">defunderbird</string>
 </resources>

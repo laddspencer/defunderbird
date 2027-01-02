@@ -17,6 +17,7 @@ import app.k9mail.feature.launcher.FeatureLauncherActivity
 import app.k9mail.feature.launcher.FeatureLauncherTarget
 import app.k9mail.feature.telemetry.api.TelemetryManager
 import com.fsck.k9.job.K9JobManager
+import com.fsck.k9.preferences.FilePrefixProvider
 import com.fsck.k9.ui.BuildConfig
 import com.fsck.k9.ui.R
 import com.fsck.k9.ui.base.extensions.withArguments
@@ -39,6 +40,7 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
     private val telemetryManager: TelemetryManager by inject()
     private val featureFlagProvider: FeatureFlagProvider by inject()
     private val jobManager: K9JobManager by inject()
+    private val filePrefixProvider: FilePrefixProvider by inject()
 
     private var rootKey: String? = null
     private var currentUiState: GeneralSettingsUiState? = null
@@ -229,8 +231,8 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
         val now = Calendar.getInstance()
         return String.format(
             Locale.US,
-            "%s_%s.txt",
-            DEFAULT_SYNC_FILENAME,
+            "%s-sync-logs_%s.txt",
+            filePrefixProvider.filePrefix,
             SimpleDateFormat("yyyy-MM-dd", Locale.US).format(now.time),
         )
     }
@@ -238,7 +240,6 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
     companion object {
         private const val PREFERENCE_SCREEN_DEBUGGING = "debug_preferences"
         private const val PREFERENCE_DATA_COLLECTION = "data_collection"
-        const val DEFAULT_SYNC_FILENAME = "thunderbird-sync-logs"
 
         fun create(rootKey: String? = null) = GeneralSettingsFragment().withArguments {
             putString(ARG_PREFERENCE_ROOT, rootKey)
