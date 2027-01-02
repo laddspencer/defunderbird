@@ -4,8 +4,10 @@ import android.database.sqlite.SQLiteDatabase
 import app.k9mail.legacy.mailstore.CreateFolderInfo
 import app.k9mail.legacy.mailstore.FolderSettings
 import assertk.assertThat
+import assertk.assertions.containsExactlyInAnyOrder
 import assertk.assertions.hasSize
 import assertk.assertions.isEqualTo
+import assertk.assertions.isTrue
 import com.fsck.k9.mail.FolderType
 import com.fsck.k9.storage.RobolectricTest
 import net.thunderbird.feature.account.AccountIdFactory
@@ -84,6 +86,43 @@ class CreateFolderOperationsTest : RobolectricTest() {
                 "folder3" to "Trash",
             ),
         )
+    }
+
+    @Test
+    fun `creating a folder that already exists returns the existing id and adds no duplicate`() {
+        // Arrange
+        val existingFolderIds = createFolderOperations.createFolders(
+            listOf(createCreateFolderInfo(serverId = "folder1", name = "Inbox")),
+        )
+
+        // Act
+        val result = createFolderOperations.createFolders(
+            listOf(
+                createCreateFolderInfo(serverId = "folder1", name = "Inbox"),
+                createCreateFolderInfo(serverId = "folder2", name = "Sent"),
+            ),
+        )
+
+        // Assert
+        val folders = sqliteDatabase.readFolders()
+        assertThat(folders.map { it.serverId }).containsExactlyInAnyOrder("folder1", "folder2")
+        assertThat(result).hasSize(2)
+        assertThat(result.containsAll(existingFolderIds)).isTrue()
+    }
+
+    @Test
+    fun `the same server id listed twice creates one folder`() {
+        // Act
+        val result = createFolderOperations.createFolders(
+            listOf(
+                createCreateFolderInfo(serverId = "folder1", name = "Inbox"),
+                createCreateFolderInfo(serverId = "folder1", name = "Inbox"),
+            ),
+        )
+
+        // Assert
+        assertThat(sqliteDatabase.readFolders()).hasSize(1)
+        assertThat(result).hasSize(1)
     }
 
     fun createCreateFolderInfo(serverId: String, name: String): CreateFolderInfo {
