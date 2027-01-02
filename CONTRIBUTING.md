@@ -1,3 +1,3 @@
-# Contributing to Thunderbird for Android
+# Contributing to defunderbird
 
-We welcome contributions! See our [Contributing Guide](docs/CONTRIBUTING.md) for how to report bugs, find an issue, set up your environment, and submit a pull request.
+Meh, don't bother.
